@@ -1,0 +1,14 @@
+[package]
+name = "rentnerproxy-app-load-balancer"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99.1"
+license = "MIT"
+publish = false
+
+[dependencies]
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = { version = "1.0.154", features = ["raw_value"] }
+sha2 = "0.11"
+time = { version = "0.3.55", default-features = false, features = ["parsing", "std"] }
+url = "2.5.8"
