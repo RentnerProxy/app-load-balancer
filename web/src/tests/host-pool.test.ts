@@ -7,7 +7,7 @@ import { printEndpoint, readPoolView } from "../features/HostPool/response.ts";
 const hostId = "550e8400-e29b-41d4-a716-446655440000";
 
 describe("the host-scoped Load Balancer package", () => {
-  test("registers only a read-only resource-bound proxy host action", () => {
+  test("declares independently authorized view and edit actions without an app write operation", () => {
     validateAppUi(
       {
         ...app,
@@ -28,10 +28,33 @@ describe("the host-scoped Load Balancer package", () => {
       permissionKey: "pool-view",
       resource: { capability: app.capabilities[0], resourceIdField: "hostId" },
     });
-    expect(api["x-rentnerproxy-extensions"].extensions).toHaveLength(1);
-    expect(api["x-rentnerproxy-extensions"].extensions[0]?.target).toBe(
-      "proxyHosts.table.rowAction",
-    );
+    expect(app.version).toBe("0.2.0");
+    expect(api.info.version).toBe(app.version);
+    expect(app.permissions).toEqual(["pool-view", "pool-edit"]);
+    expect(api["x-rentnerproxy-ui"].routes).toEqual(["overview", "edit"]);
+    expect(
+      api["x-rentnerproxy-extensions"].extensions.map(
+        ({ target, id, permission, entry }) => ({
+          target,
+          id,
+          permission,
+          entry,
+        }),
+      ),
+    ).toEqual([
+      {
+        target: "proxyHosts.table.rowAction",
+        id: "view-upstream-pool",
+        permission: "pool-view",
+        entry: "overview",
+      },
+      {
+        target: "proxyHosts.table.rowAction",
+        id: "edit-upstream-pool",
+        permission: "pool-edit",
+        entry: "edit",
+      },
+    ]);
   });
 
   test("checks the response host before displaying members and keeps no pool separate", () => {
