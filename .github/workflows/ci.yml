@@ -1,0 +1,36 @@
+name: Pool preview CI
+
+on:
+    pull_request:
+        paths:
+            - 'core/**'
+            - '.github/workflows/ci.yml'
+    push:
+        branches: [main]
+        paths:
+            - 'core/**'
+            - '.github/workflows/ci.yml'
+
+permissions:
+    contents: read
+
+concurrency:
+    group: pool-preview-${{ github.event.pull_request.number || github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    rust:
+        name: Rust pool preview
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        defaults:
+            run:
+                working-directory: core
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - run: rustup toolchain install 1.100.0 --profile minimal --component rustfmt,clippy
+            - run: cargo +1.100.0 fmt --all -- --check
+            - run: cargo +1.100.0 clippy --locked --all-targets -- -D warnings
+            - run: cargo +1.100.0 test --locked
