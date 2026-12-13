@@ -1,3 +1,11 @@
+#[cfg(unix)]
+mod app;
+#[cfg(any(unix, test))]
+mod host_pool;
+
+#[cfg(unix)]
+pub use app::run;
+
 mod health;
 mod pool;
 

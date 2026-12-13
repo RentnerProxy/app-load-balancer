@@ -5,7 +5,7 @@ use url::Url;
 
 use crate::PreviewError;
 
-const MAX_MEMBERS: usize = 16;
+pub(crate) const MAX_MEMBERS: usize = 16;
 
 #[derive(Deserialize, Serialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
@@ -23,7 +23,7 @@ pub(crate) struct Configuration {
 
 #[derive(Clone, Copy, Deserialize, Serialize)]
 #[serde(rename_all = "lowercase")]
-enum Scheme {
+pub(crate) enum Scheme {
     Http,
     Https,
 }
@@ -51,7 +51,7 @@ pub(crate) struct Pool {
 
 #[derive(Clone, Copy, Deserialize, Serialize)]
 #[serde(rename_all = "snake_case")]
-enum Policy {
+pub(crate) enum Policy {
     RoundRobin,
     First,
 }
@@ -286,7 +286,7 @@ fn valid_health_path(path: &str) -> bool {
     true
 }
 
-fn normalize_host(host: &str) -> Option<String> {
+pub(crate) fn normalize_host(host: &str) -> Option<String> {
     if host.encode_utf16().count() > 1_024 {
         return None;
     }
@@ -346,7 +346,7 @@ fn normalize_dns(host: &str) -> Option<String> {
     Some(domain.to_owned())
 }
 
-fn canonical_uuid(value: &str) -> bool {
+pub(crate) fn canonical_uuid(value: &str) -> bool {
     value.len() == 36
         && value.bytes().enumerate().all(|(index, byte)| match index {
             8 | 13 | 18 | 23 => byte == b'-',
