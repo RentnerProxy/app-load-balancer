@@ -5,13 +5,22 @@ import { hostPoolCopy } from "../copy.ts";
 import { readPoolView } from "../response.ts";
 
 type View = NonNullable<ReturnType<typeof readPoolView>>;
-type Loaded = { hostId: string; view: View | "denied" | "unavailable" };
+type Loaded = {
+  hostId: string;
+  route: string;
+  view: View | "denied" | "unavailable";
+};
 
 export function useHostPoolLogic(hostId: string | undefined) {
   const context = useAppContext();
   const call = useAppCall();
   const ready = context?.ready === true;
-  const canRead = context?.permissionKeys?.includes("pool-view") === true;
+  const route = context?.route ?? "overview";
+  const isEdit = route === "edit";
+  const canEdit = context?.permissionKeys?.includes("pool-edit") === true;
+  const canRead =
+    context?.permissionKeys?.includes("pool-view") === true &&
+    (route === "overview" || (isEdit && canEdit));
   const labels =
     hostPoolCopy[/^de(?:-|$)/iu.test(context?.locale ?? "") ? "de" : "en"];
   const [loaded, setLoaded] = useState<Loaded>();
@@ -24,6 +33,7 @@ export function useHostPoolLogic(hostId: string | undefined) {
         if (live)
           setLoaded({
             hostId,
+            route,
             view: readPoolView(data, hostId) ?? "unavailable",
           });
       },
@@ -31,6 +41,7 @@ export function useHostPoolLogic(hostId: string | undefined) {
         if (live)
           setLoaded({
             hostId,
+            route,
             view:
               error instanceof AppUiProblem && error.status === 403
                 ? "denied"
@@ -41,9 +52,19 @@ export function useHostPoolLogic(hostId: string | undefined) {
     return () => {
       live = false;
     };
-  }, [call, canRead, hostId, ready]);
+  }, [call, canRead, hostId, ready, route]);
 
   const view =
-    ready && canRead && loaded?.hostId === hostId ? loaded?.view : undefined;
-  return { state: { labels, denied: ready && !canRead, view } };
+    ready && canRead && loaded?.hostId === hostId && loaded?.route === route
+      ? loaded?.view
+      : undefined;
+  return {
+    state: {
+      labels,
+      editFallback: ready && isEdit && canEdit && hostId !== undefined,
+      editDenied: ready && isEdit && !canEdit,
+      denied: ready && !canRead,
+      view,
+    },
+  };
 }

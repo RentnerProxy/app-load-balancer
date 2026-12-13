@@ -2,6 +2,9 @@ export const hostPoolCopy = {
   en: {
     title: "Upstream pool",
     loading: "Loading pool configuration",
+    editFallback:
+      "Editing pools requires a newer Platform version.",
+    editDenied: "You need the app permission to edit this pool.",
     noHost: "Open this action from a proxy host.",
     denied:
       "Viewing this pool requires permission to view the proxy host and a service read grant for this host on the app installation.",
@@ -25,6 +28,10 @@ export const hostPoolCopy = {
   de: {
     title: "Upstream-Pool",
     loading: "Pool-Konfiguration wird geladen",
+    editFallback:
+      "Zum Bearbeiten des Pools brauchst du eine neuere Plattformversion.",
+    editDenied:
+      "Zum Bearbeiten dieses Pools brauchst du die entsprechende App-Berechtigung.",
     noHost: "Öffne diese Aktion von einem Proxy-Host aus.",
     denied:
       "Du brauchst Leserechte für den Proxy-Host. In den App-Berechtigungen muss auch der Dienst diesen Host lesen dürfen.",

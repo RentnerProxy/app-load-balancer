@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Load Balancer",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "security": [
     {
@@ -10,7 +10,7 @@
     }
   ],
   "x-rentnerproxy-ui": {
-    "routes": ["overview"],
+    "routes": ["overview", "edit"],
     "dialogs": [],
     "events": []
   },
@@ -26,6 +26,16 @@
         },
         "permission": "pool-view",
         "entry": "overview"
+      },
+      {
+        "target": "proxyHosts.table.rowAction",
+        "id": "edit-upstream-pool",
+        "title": {
+          "en": "Edit upstream pool",
+          "de": "Upstream-Pool bearbeiten"
+        },
+        "permission": "pool-edit",
+        "entry": "edit"
       }
     ]
   },

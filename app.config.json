@@ -1,10 +1,10 @@
 {
   "formatVersion": 1,
   "id": "rentnerproxy.load-balancer",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "display": {
     "name": "Load Balancer",
-    "summary": "Review the configured upstream pool for a proxy host.",
+    "summary": "View and edit the upstream pool for a proxy host.",
     "license": "MIT"
   },
   "requires": {
@@ -27,7 +27,7 @@
       "scope": "proxyHosts"
     }
   ],
-  "permissions": ["pool-view"],
+  "permissions": ["pool-view", "pool-edit"],
   "resources": {
     "startupTimeoutMs": 10000,
     "drainTimeoutMs": 2000,
